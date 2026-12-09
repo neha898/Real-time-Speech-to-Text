@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Real-time Speech to Text</title><link rel="stylesheet" href="/style.css"></head>
+<body><main>
+<h1>🎙️ Real-time Speech to Text <small>Hindi · English · Hinglish</small></h1>
+
+<section class="card">
+  <div class="row">
+    <label>Engine
+      <select id="engine"><option value="whisper">Whisper (open-source, server)</option><option value="browser">Browser speech API</option></select></label>
+    <label>Language <select id="lang"></select></label>
+    <button id="rec" class="primary">● Start</button>
+  </div>
+  <div id="live" class="live" aria-live="polite"></div>
+  <p id="status" class="muted">Press Start and speak. When you stop, the transcript is saved automatically.</p>
+</section>
+
+<section class="card">
+  <div class="row">
+    <h2>History (<span id="count">0</span>)</h2>
+    <input id="q" placeholder="Search…" style="flex:1">
+    <button id="new">+ New entry</button>
+  </div>
+  <table><thead><tr><th>#</th><th>Transcription</th><th>Engine</th><th>Created</th><th></th></tr></thead><tbody id="rows"></tbody></table>
+</section>
+
+<dialog id="dlg">
+  <h3 id="dtitle">Edit</h3>
+  <input id="f-title" placeholder="Title">
+  <textarea id="f-text" rows="7" placeholder="Transcription text"></textarea>
+  <div class="row end"><button id="cancel">Cancel</button><button id="save" class="primary">Save</button></div>
+</dialog>
+</main><script src="/app.js"></script></body></html>
